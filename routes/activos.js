@@ -1,10 +1,15 @@
 const express = require("express");
 const router = express.Router();
 
-const activoController = require("../controllers/activoController");
+const {
+  crearActivo,
+  obtenerActivos   // 👈 IMPORTANTE
+} = require("../controllers/activoController");
 
-console.log("Controller:", activoController); // 👈 DEBUG
+// POST
+router.post("/", crearActivo);
 
-router.post("/", activoController.crearActivo);
+// GET
+router.get("/", obtenerActivos);
 
 module.exports = router;
